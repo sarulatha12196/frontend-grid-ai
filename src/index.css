@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Aptos", "Segoe UI", sans-serif;
+  color: #d7e4e7;
+  background: #071014;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --console-bg: #071014;
+  --console-panel: #0d1a1f;
+  --console-panel-raised: #122329;
+  --console-border: rgba(154, 190, 194, 0.14);
+  --console-muted: #82969a;
+  --console-cyan: #43d7d0;
+  --console-amber: #f4b85b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--console-bg);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(rgba(67, 215, 208, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 215, 208, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at 75% -10%, rgba(30, 100, 107, 0.26), transparent 34rem),
+    var(--console-bg);
+  background-size: 42px 42px, 42px 42px, auto, auto;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  color: #061013;
+  background: var(--console-cyan);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #091419;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #294047;
+  border-radius: 99px;
+}
+
+@keyframes console-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main > * {
+  animation: console-rise 420ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
